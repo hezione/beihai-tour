@@ -55,6 +55,23 @@
         #map {
             height: 100vh;
             width: 100%;
+            z-index: 1;
+        }
+
+        /* 自定义版权信息样式 */
+        .copyright-tag {
+            position: absolute;
+            left: 20px;
+            bottom: 20px;
+            z-index: 1001; /* 确保在地图之上 */
+            font-size: 12px;
+            color: #555;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 4px 10px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            letter-spacing: 1px;
+            pointer-events: none; /* 穿透点击，不影响地图拖拽 */
         }
 
         /* 自定义 Popup 样式 */
@@ -70,21 +87,22 @@
         <h1>BEIHAI</h1>
         <p>向海而生，慢调北海。<br>一份极简的旅行目的地清单。</p>
         
-        <ul class="poi-list" id="poiList">
-            </ul>
+        <ul class="poi-list" id="poiList"></ul>
     </div>
 
     <div id="map"></div>
 
+    <div class="copyright-tag">© 2026 hezi</div>
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     
     <script>
-        // 1. 初始化地图 (坐标定位在北海市区)
+        // 1. 初始化地图
         const map = L.map('map', {
-            zoomControl: false // 隐藏缩放按钮，保持简洁
+            zoomControl: false 
         }).setView([21.46, 109.15], 12);
 
-        // 2. 加载极简风格底图 (CartoDB Positron - 浅色极简风格)
+        // 2. 加载极简风格底图
         L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
             attribution: '&copy; OpenStreetMap'
         }).addTo(map);
@@ -102,7 +120,6 @@
 
         // 4. 循环生成点位和列表
         locations.forEach(loc => {
-            // 添加地图标记
             const marker = L.circleMarker(loc.coords, {
                 color: '#5d9cec',
                 fillColor: '#5d9cec',
@@ -110,7 +127,6 @@
                 radius: 8
             }).addTo(map).bindPopup(`<b>${loc.name}</b><br>${loc.desc}`);
 
-            // 添加侧边栏列表
             const li = document.createElement('li');
             li.className = 'poi-item';
             li.innerHTML = `<strong>${loc.name}</strong>`;
